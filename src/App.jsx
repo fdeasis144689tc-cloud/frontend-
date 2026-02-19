@@ -13,7 +13,7 @@ function App() {
     return (
       <div className="dashboard-container">
         <aside className="sidebar">
-          <h2 className="glitch" data-text="PUMAR-SYS">PUMAR-SYS</h2>
+          <h2 className="glitch" data-text="RAN">RAN</h2>
           <nav>
             <ul>
               <li>[01] DASHBOARD</li>
@@ -47,7 +47,7 @@ function App() {
       <div className="scanlines"></div>
       <div className="login-box">
         <div className="header">
-          <h1 className="glitch" data-text="TERMINAL_LOGIN">TERMINAL_LOGIN</h1>
+          <h1 className="glitch" data-text="ENROLLMENTSYSTEM_LOGIN">ENROLLMENTSYSTEM_LOGIN</h1>
           <p className="subtitle">RESTRICTED ACCESS // LEVEL 4</p>
         </div>
         
