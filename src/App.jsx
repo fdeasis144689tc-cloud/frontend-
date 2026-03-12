@@ -1,77 +1,100 @@
 import React, { useState } from 'react';
 import './App.css';
 
+
+import { mockPrograms, mockSubjects } from './data/mockData.js';
+
+
+import Dashboard from './Components/Dashboard';
+import ProgramList from './Components/programList';
+import SubjectList from './Components/subjectList';
+
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [activeTab, setActiveTab] = useState('DASHBOARD');
 
   const handleLogin = (e) => {
     e.preventDefault();
-    setIsLoggedIn(true); // Redirects to Dashboard logic
+    setIsLoggedIn(true);
   };
 
-  if (isLoggedIn) {
+  // Login Screen
+  if (!isLoggedIn) {
     return (
-      <div className="dashboard-container">
-        <aside className="sidebar">
-          <h2 className="glitch" data-text="RAN">RAN</h2>
-          <nav>
-            <ul>
-              <li>[01] DASHBOARD</li>
-              <li>[02] STUDENTS</li>
-              <li>[03] COURSES</li>
-              <li>[04] SETTINGS</li>
-            </ul>
-          </nav>
-        </aside>
-        <main className="content">
-          <header>
-            <div className="status-bar">SYSTEM_STATUS: <span className="online">ONLINE</span></div>
-            <div className="weather-widget">TEMP: 31°C // HUMIDITY: 80%</div>
-          </header>
-          <section className="stats-grid">
-            <div className="stat-card">TOTAL_STUDENTS: 1,240</div>
-            <div className="stat-card">ACTIVE_COURSES: 45</div>
-            <div className="stat-card">PENDING_ENROLL: 12</div>
-          </section>
-          <div className="chart-placeholder">
-             {/* Realistic charts would go here using Recharts */}
-             [ ENROLLMENT_TREND_GRAPH_LOADING... ]
+      <div className="retro-wraapper">
+        <div className="scanlines"></div>
+        <div className="login-box">
+          <div className="header">
+            <h1 className="glitch" data-text="ENROLL_SYS_v1.0">ENROLL_SYS_v1.0</h1>
+            <p className="subtitle">RESTRICTED_ACCESS // LEVEL_4</p>
           </div>
-        </main>
+          <form onSubmit={handleLogin}>
+            <div className="input-group">
+              <label>IDENT_ID</label>
+              <input type="text" placeholder="USERNAME" required />
+            </div>
+            <div className="input-group">
+              <label>ACCESS_KEY</label>
+              <input type="password" placeholder="********" required />
+            </div>
+            <button type="submit" className="login-btn">INITIATE_BOOT_SEQUENCE</button>
+          </form>
+        </div>
       </div>
     );
   }
 
+  // Dashboard / Main App Screen
   return (
-    <div className="retro-wrapper">
+    <div className="dashboard-container">
       <div className="scanlines"></div>
-      <div className="login-box">
-        <div className="header">
-          <h1 className="glitch" data-text="ENROLLMENTSYSTEM_LOGIN">ENROLLMENTSYSTEM_LOGIN</h1>
-          <p className="subtitle">RESTRICTED ACCESS // LEVEL 4</p>
-        </div>
-        
-        <form onSubmit={handleLogin}>
-          <div className="input-group">
-            <label>IDENT_ID</label>
-            <input type="text" placeholder="USERNAME" required />
-          </div>
-          
-          <div className="input-group">
-            <label>ACCESS_KEY</label>
-            <input type="password" placeholder="********" required />
-          </div>
-          
-          <button type="submit" className="login-btn">
-            INITIATE_BOOT_SEQUENCE
-          </button>
-        </form>
-        
-        <div className="footer-info">
-          <span>PORT_8000: OPEN</span>
-          <span className="blink">CURSOR_</span>
-        </div>
-      </div>
+      
+      <aside className="sidebar">
+        <h2 className="glitch" data-text="RAN_CORE">RAN_CORE</h2>
+        <nav>
+          <ul>
+            <li 
+              className={activeTab === 'DASHBOARD' ? 'active-nav' : ''} 
+              onClick={() => setActiveTab('DASHBOARD')}
+            >
+              [01] DASHBOARD
+            </li>
+            <li 
+              className={activeTab === 'PROGRAMS' ? 'active-nav' : ''} 
+              onClick={() => setActiveTab('PROGRAMS')}
+            >
+              [02] PROGRAMS
+            </li>
+            <li 
+              className={activeTab === 'SUBJECTS' ? 'active-nav' : ''} 
+              onClick={() => setActiveTab('SUBJECTS')}
+            >
+              [03] SUBJECTS
+            </li>
+            <li onClick={() => setIsLoggedIn(false)}>[04] LOGOUT</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main className="content">
+        <header className="status-header">
+          <div className="status-bar">STATUS: <span className="online">ONLINE</span></div>
+          <div className="breadcrumb">SYS_PATH: {activeTab}</div>
+        </header>
+
+        {/* Dynamic Content Switching */}
+        <section className="module-viewport">
+          {activeTab === 'DASHBOARD' && (
+            <Dashboard programs={mockdata} subjects={mockSubjects} />
+          )}
+          {activeTab === 'PROGRAMS' && (
+            <ProgramList programs={mockdata} subjects={mockSubjects} />
+          )}
+          {activeTab === 'SUBJECTS' && (
+            <SubjectList subjects={mockSubjects} />
+          )}
+        </section>
+      </main>
     </div>
   );
 }
